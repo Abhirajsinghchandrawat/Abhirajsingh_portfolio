@@ -65,7 +65,7 @@ export function TextScramble({ text, className = "" }: TextScrambleProps) {
     }, [scramble])
 
     return (
-        <div
+        <span
             className={`group relative inline-flex flex-col cursor-pointer select-none ${className}`}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
@@ -99,6 +99,6 @@ export function TextScramble({ text, className = "" }: TextScrambleProps) {
                 className={`absolute -inset-4 rounded-lg bg-primary/5 transition-opacity duration-300 -z-10 ${isHovering ? "opacity-100" : "opacity-0"
                     }`}
             />
-        </div>
+        </span>
     )
 }

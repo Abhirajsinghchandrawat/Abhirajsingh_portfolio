@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import Link from "next/link";
 import { TextScramble } from "@/components/ui/text-scramble";
+import LiveVisitorCounter from "@/components/ui/live-visitor";
 
 const ParticleBackground = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -159,6 +160,16 @@ export function Hero() {
                         className="w-1.5 h-1.5 bg-primary rounded-full"
                     />
                 </div>
+            </motion.div>
+
+            {/* Live Visitor Counter */}
+            <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.5, duration: 0.8 }}
+                className="absolute bottom-10 right-6 z-20 hidden lg:block"
+            >
+                <LiveVisitorCounter />
             </motion.div>
         </section>
     );
