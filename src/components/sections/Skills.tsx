@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { GlowingEffect } from "@/components/ui/glowing-effect";
 
 const skillCategories = [
     {
@@ -48,19 +49,29 @@ export function Skills() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="glass p-8 rounded-2xl hover:border-primary/30 transition-colors duration-300"
+                            className="relative rounded-2xl p-2"
                         >
-                            <h3 className="text-xl font-bold mb-6 font-heading">{category.title}</h3>
-                            <div className="flex flex-wrap gap-3">
-                                {category.skills.map((skill) => (
-                                    <motion.span
-                                        key={skill}
-                                        whileHover={{ scale: 1.05, backgroundColor: "var(--primary)", color: "#ffffff" }}
-                                        className="px-4 py-2 bg-secondary text-secondary-foreground rounded-full text-sm font-medium cursor-default border border-border transition-colors duration-200"
-                                    >
-                                        {skill}
-                                    </motion.span>
-                                ))}
+                            <GlowingEffect
+                                spread={40}
+                                glow={true}
+                                disabled={false}
+                                proximity={64}
+                                inactiveZone={0.01}
+                                borderWidth={3}
+                            />
+                            <div className="relative h-full rounded-xl bg-card border border-border p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] hover:border-transparent transition-colors duration-300">
+                                <h3 className="text-xl font-bold mb-6 font-heading">{category.title}</h3>
+                                <div className="flex flex-wrap gap-3">
+                                    {category.skills.map((skill) => (
+                                        <motion.span
+                                            key={skill}
+                                            whileHover={{ scale: 1.05, backgroundColor: "var(--primary)", color: "#ffffff" }}
+                                            className="px-4 py-2 bg-secondary text-secondary-foreground rounded-full text-sm font-medium cursor-default border border-border transition-colors duration-200"
+                                        >
+                                            {skill}
+                                        </motion.span>
+                                    ))}
+                                </div>
                             </div>
                         </motion.div>
                     ))}
