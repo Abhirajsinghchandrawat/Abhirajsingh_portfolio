@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import Link from "next/link";
+import { TextScramble } from "@/components/ui/text-scramble";
 
 const ParticleBackground = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -101,7 +102,7 @@ export function Hero() {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                 >
                     <h2 className="text-sm md:text-base font-medium tracking-wider text-primary mb-4 uppercase">
-                        Data Analyst | Product Thinker
+                        <TextScramble text="Data Analyst" className="font-medium tracking-wider text-primary uppercase" /> <span className="mx-2">|</span> Product Thinker
                     </h2>
                     <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-heading tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
                         Abhiraj Singh
@@ -118,7 +119,7 @@ export function Hero() {
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                     className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-8"
                 >
-                    Turning messy data into meaningful decisions.
+                    <TextScramble text="Turning messy data into meaningful decisions." className="text-xl md:text-2xl text-muted-foreground" />
                     <br />
                     <span className="text-base md:text-lg opacity-80">
                         I build products, dashboards, and models that simplify complexity.

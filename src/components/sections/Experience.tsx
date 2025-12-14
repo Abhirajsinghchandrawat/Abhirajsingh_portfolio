@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Briefcase, Calendar } from "lucide-react";
+import { GlowingEffect } from "@/components/ui/glowing-effect";
 
 const experiences = [
     {
@@ -72,17 +73,27 @@ export function Experience() {
                                     <Briefcase className="w-5 h-5" />
                                 </div>
 
-                                <div className="glass p-6 rounded-xl w-full hover:border-primary/30 transition-colors">
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
-                                        <h3 className="text-lg font-bold font-heading">{exp.role}</h3>
-                                        <span className="text-xs font-medium px-2 py-1 rounded bg-secondary text-secondary-foreground w-fit mt-1 sm:mt-0">
-                                            {exp.period}
-                                        </span>
+                                <div className="relative w-full rounded-2xl border border-border/50 p-2">
+                                    <GlowingEffect
+                                        spread={40}
+                                        glow={true}
+                                        disabled={false}
+                                        proximity={64}
+                                        inactiveZone={0.01}
+                                        borderWidth={3}
+                                    />
+                                    <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-xl border-0.5 bg-secondary/20 p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)]">
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+                                            <h3 className="text-lg font-bold font-heading">{exp.role}</h3>
+                                            <span className="text-xs font-medium px-2 py-1 rounded bg-secondary text-secondary-foreground w-fit mt-1 sm:mt-0">
+                                                {exp.period}
+                                            </span>
+                                        </div>
+                                        <p className="text-primary font-medium mb-2">{exp.company}</p>
+                                        <p className="text-muted-foreground text-sm leading-relaxed">
+                                            {exp.description}
+                                        </p>
                                     </div>
-                                    <p className="text-primary font-medium mb-2">{exp.company}</p>
-                                    <p className="text-muted-foreground text-sm leading-relaxed">
-                                        {exp.description}
-                                    </p>
                                 </div>
                             </motion.div>
                         ))}

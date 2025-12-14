@@ -5,6 +5,7 @@ import { ArrowUpRight, BarChart3, LineChart, PieChart, LayoutDashboard, ShieldCh
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { GlowingEffect } from "@/components/ui/glowing-effect";
 
 const projects = [
     {
@@ -83,58 +84,69 @@ export function Projects() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="group relative rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5"
+                            className="group relative rounded-2xl p-2"
                         >
-                            {/* Image or Abstract Background Header */}
-                            <div className="h-48 relative overflow-hidden">
-                                {/* @ts-ignore */}
-                                {project.image ? (
-                                    <Image
-                                        /* @ts-ignore */
-                                        src={project.image}
-                                        alt={project.title}
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                    />
-                                ) : (
-                                    <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}>
-                                        <project.icon className="absolute -bottom-4 -right-4 w-24 h-24 text-foreground/10 rotate-12" />
-                                    </div>
-                                )}
-                            </div>
-
-                            <div className="p-6">
-                                <div className="mb-4">
+                            <GlowingEffect
+                                spread={40}
+                                glow={true}
+                                disabled={false}
+                                proximity={64}
+                                inactiveZone={0.01}
+                                borderWidth={3}
+                            />
+                            <div className="relative rounded-xl overflow-hidden bg-card border border-border h-full flex flex-col group-hover:border-transparent transition-colors">
+                                <div className="h-48 relative overflow-hidden shrink-0">
                                     {/* @ts-ignore */}
-                                    {project.subtitle && (
-                                        <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1 block">
-                                            {/* @ts-ignore */}
-                                            {project.subtitle}
-                                        </span>
+                                    {project.image ? (
+                                        <Image
+                                            /* @ts-ignore */
+                                            src={project.image}
+                                            alt={project.title}
+                                            fill
+                                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                        />
+                                    ) : (
+                                        <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}>
+                                            <project.icon className="absolute -bottom-4 -right-4 w-24 h-24 text-foreground/10 rotate-12" />
+                                        </div>
                                     )}
-                                    <h3 className="text-xl font-bold font-heading group-hover:text-primary transition-colors">
-                                        {project.title}
-                                    </h3>
                                 </div>
 
-                                <p className="text-muted-foreground mb-6 line-clamp-3">
-                                    {project.description}
-                                </p>
+                                <div className="p-6 flex flex-col flex-grow">
+                                    <div className="mb-4">
+                                        {/* @ts-ignore */}
+                                        {project.subtitle && (
+                                            <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1 block">
+                                                {/* @ts-ignore */}
+                                                {project.subtitle}
+                                            </span>
+                                        )}
+                                        <h3 className="text-xl font-bold font-heading group-hover:text-primary transition-colors">
+                                            {project.title}
+                                        </h3>
+                                    </div>
 
-                                <div className="flex flex-wrap gap-2 mb-6">
-                                    {project.tags.map((tag) => (
-                                        <span key={tag} className="text-xs px-2 py-1 rounded-md bg-secondary text-secondary-foreground font-medium">
-                                            {tag}
-                                        </span>
-                                    ))}
+                                    <p className="text-muted-foreground mb-6 line-clamp-3">
+                                        {project.description}
+                                    </p>
+
+                                    <div className="flex flex-wrap gap-2 mb-6">
+                                        {project.tags.map((tag) => (
+                                            <span key={tag} className="text-xs px-2 py-1 rounded-md bg-secondary text-secondary-foreground font-medium">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    <div className="mt-auto">
+                                        <Button variant="ghost" className="w-full group/btn justify-between" asChild>
+                                            <Link href={project.link} target={project.link !== "#" ? "_blank" : "_self"}>
+                                                View Case Study
+                                                <ArrowUpRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                                            </Link>
+                                        </Button>
+                                    </div>
                                 </div>
-
-                                <Button variant="ghost" className="w-full group/btn justify-between" asChild>
-                                    <Link href={project.link} target={project.link !== "#" ? "_blank" : "_self"}>
-                                        View Case Study
-                                        <ArrowUpRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-                                    </Link>
-                                </Button>
                             </div>
                         </motion.div>
                     ))}
